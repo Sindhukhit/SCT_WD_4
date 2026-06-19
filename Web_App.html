@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>To-Do App</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    padding-top:50px;
+}
+
+.container{
+    background:white;
+    width:500px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+}
+
+input{
+    padding:10px;
+    margin:5px;
+}
+
+button{
+    padding:10px;
+    margin:5px;
+    cursor:pointer;
+}
+
+ul{
+    list-style:none;
+    padding:0;
+}
+
+li{
+    background:#eee;
+    margin-top:10px;
+    padding:10px;
+    border-radius:5px;
+}
+
+.completed{
+    text-decoration:line-through;
+    color:green;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>To-Do App</h1>
+
+<input type="text" id="task" placeholder="Enter Task">
+
+<input type="datetime-local" id="dateTime">
+
+<button onclick="addTask()">Add Task</button>
+
+<ul id="taskList"></ul>
+
+</div>
+
+<script>
+
+function addTask(){
+
+let taskInput=document.getElementById("task");
+let dateTime=document.getElementById("dateTime");
+
+if(taskInput.value===""){
+alert("Enter a task");
+return;
+}
+
+let li=document.createElement("li");
+
+li.innerHTML=`
+<strong>${taskInput.value}</strong><br>
+${dateTime.value}<br><br>
+
+<button onclick="completeTask(this)">
+Complete
+</button>
+
+<button onclick="editTask(this)">
+Edit
+</button>
+
+<button onclick="deleteTask(this)">
+Delete
+</button>
+`;
+
+document.getElementById("taskList").appendChild(li);
+
+taskInput.value="";
+dateTime.value="";
+}
+
+function completeTask(btn){
+btn.parentElement.classList.toggle("completed");
+}
+
+function deleteTask(btn){
+btn.parentElement.remove();
+}
+
+function editTask(btn){
+
+let taskText=
+btn.parentElement.querySelector("strong");
+
+let newTask=
+prompt("Edit Task",taskText.innerText);
+
+if(newTask){
+taskText.innerText=newTask;
+}
+}
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
